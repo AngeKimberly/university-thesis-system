@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: layout}">
+<head>
+    <meta charset="UTF-8">
+    <title>Upload Thesis - University Thesis Repository</title>
+</head>
+<body>
+    <div th:fragment="content">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h1 class="h2">
+                <i class="bi bi-cloud-upload"></i> Upload New Thesis
+            </h1>
+            <a th:href="@{/}" class="btn btn-outline-secondary">
+                <i class="bi bi-arrow-left"></i> Back to List
+            </a>
+        </div>
+
+        <div class="row justify-content-center">
+            <div class="col-md-8">
+                <div class="card shadow-sm">
+                    <div class="card-header bg-primary text-white">
+                        <h5 class="mb-0">
+                            <i class="bi bi-file-earmark-text"></i> Thesis Information
+                        </h5>
+                    </div>
+                    <div class="card-body">
+                        <form th:action="@{/upload}" method="post">
+                            <div class="mb-3">
+                                <label for="title" class="form-label">
+                                    <i class="bi bi-bookmark"></i> Title <span class="text-danger">*</span>
+                                </label>
+                                <input type="text" 
+                                       class="form-control" 
+                                       id="title" 
+                                       name="title" 
+                                       required 
+                                       placeholder="Enter thesis title">
+                                <div class="form-text">Enter a descriptive title for your thesis.</div>
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="studentName" class="form-label">
+                                    <i class="bi bi-person"></i> Student Name <span class="text-danger">*</span>
+                                </label>
+                                <input type="text" 
+                                       class="form-control" 
+                                       id="studentName" 
+                                       name="studentName" 
+                                       required 
+                                       placeholder="Enter student name">
+                                <div class="form-text">Used to generate an author email (demo). Example: John Smith</div>
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="abstractText" class="form-label">
+                                    <i class="bi bi-file-text"></i> Abstract <span class="text-danger">*</span>
+                                </label>
+                                <textarea class="form-control" 
+                                          id="abstractText" 
+                                          name="abstractText" 
+                                          rows="6" 
+                                          required 
+                                          placeholder="Enter thesis abstract"></textarea>
+                                <div class="form-text">Provide a brief summary of your thesis research and findings.</div>
+                            </div>
+
+                            <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                                <a th:href="@{/}" class="btn btn-outline-secondary">
+                                    <i class="bi bi-x-circle"></i> Cancel
+                                </a>
+                                <button type="submit" class="btn btn-primary">
+                                    <i class="bi bi-check-circle"></i> Upload Thesis
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

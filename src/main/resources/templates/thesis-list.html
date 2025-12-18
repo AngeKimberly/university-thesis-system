@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: layout}">
+<head>
+    <meta charset="UTF-8">
+    <title>Theses - University Thesis Repository</title>
+</head>
+<body>
+    <div th:fragment="content">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h1 class="h2">
+                <i class="bi bi-list-ul"></i> Theses
+            </h1>
+        </div>
+
+        <!-- Search Bar -->
+        <div class="card shadow-sm mb-4">
+            <div class="card-body">
+                <form th:action="@{/theses}" method="get" class="row g-3">
+                    <div class="col-md-10">
+                        <input type="text" 
+                               class="form-control" 
+                               name="query" 
+                               th:value="${query}"
+                               placeholder="Search by title or author name...">
+                    </div>
+                    <div class="col-md-2">
+                        <button type="submit" class="btn btn-primary w-100">
+                            <i class="bi bi-search"></i> Search
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Theses Table -->
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle">
+                        <thead class="table-light">
+                            <tr>
+                                <th scope="col">ID</th>
+                                <th scope="col">Title</th>
+                                <th scope="col">Author</th>
+                                <th scope="col">Status</th>
+                                <th scope="col" class="text-center">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr th:each="thesis : ${theses.content}">
+                                <td th:text="${thesis.id}" class="fw-bold">1</td>
+                                <td>
+                                    <a th:href="@{/theses/{id}(id=${thesis.id})}" th:text="${thesis.title}">Sample Title</a>
+                                </td>
+                                <td th:text="${thesis.author != null ? thesis.author.email : 'N/A'}">author@example.com</td>
+                                <td>
+                                    <span th:if="${thesis.status == 'DRAFT'}" 
+                                          class="badge bg-warning text-dark">
+                                        <i class="bi bi-pencil"></i> DRAFT
+                                    </span>
+                                    <span th:if="${thesis.status == 'PENDING'}" 
+                                          class="badge bg-info text-dark">
+                                        <i class="bi bi-clock"></i> PENDING
+                                    </span>
+                                    <span th:if="${thesis.status == 'PUBLISHED'}" 
+                                          class="badge bg-success">
+                                        <i class="bi bi-check-circle"></i> PUBLISHED
+                                    </span>
+                                </td>
+                                <td class="text-center">
+                                    <a th:href="@{/theses/{id}(id=${thesis.id})}" class="btn btn-sm btn-outline-primary">
+                                        <i class="bi bi-eye"></i> View
+                                    </a>
+                                </td>
+                            </tr>
+                            <tr th:if="${theses.content.isEmpty()}">
+                                <td colspan="5" class="text-center text-muted py-4">
+                                    <i class="bi bi-inbox display-6"></i>
+                                    <p class="mt-2">No theses found</p>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Pagination Controls -->
+                <nav th:if="${theses.totalPages > 1}">
+                    <ul class="pagination justify-content-center">
+                        <li class="page-item" th:classappend="${theses.first} ? 'disabled'">
+                            <a class="page-link" 
+                               th:href="@{/theses(query=${query}, page=${theses.number - 1}, size=${theses.size})}">
+                                <i class="bi bi-chevron-left"></i> Previous
+                            </a>
+                        </li>
+                        <li class="page-item disabled">
+                            <span class="page-link">
+                                Page <span th:text="${theses.number + 1}">1</span> of <span th:text="${theses.totalPages}">1</span>
+                                (<span th:text="${theses.totalElements}">0</span> total)
+                            </span>
+                        </li>
+                        <li class="page-item" th:classappend="${theses.last} ? 'disabled'">
+                            <a class="page-link" 
+                               th:href="@{/theses(query=${query}, page=${theses.number + 1}, size=${theses.size})}">
+                                Next <i class="bi bi-chevron-right"></i>
+                            </a>
+                        </li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
+

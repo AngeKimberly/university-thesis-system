@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: layout}">
+<head>
+    <meta charset="UTF-8">
+    <title>User Profile - University Thesis Repository</title>
+</head>
+<body>
+    <div th:fragment="content">
+        <h1 class="mb-4">
+            <i class="bi bi-person"></i> User Profile
+        </h1>
+
+        <div class="row">
+            <div class="col-md-8">
+                <div class="card shadow-sm mb-4">
+                    <div class="card-header bg-primary text-white">
+                        <h5 class="mb-0">Profile Information</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="mb-3">
+                            <strong>Email:</strong>
+                            <p class="mb-0" th:text="${user.email}">user@example.com</p>
+                        </div>
+                        <div class="mb-3">
+                            <strong>2FA Status:</strong>
+                            <span th:if="${user.is2faEnabled}" class="badge bg-success ms-2">
+                                <i class="bi bi-shield-check"></i> Enabled
+                            </span>
+                            <span th:if="${!user.is2faEnabled}" class="badge bg-secondary ms-2">
+                                <i class="bi bi-shield-x"></i> Disabled
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 2FA Toggle -->
+                <div class="card shadow-sm">
+                    <div class="card-header">
+                        <h5 class="mb-0">
+                            <i class="bi bi-shield-lock"></i> Two-Factor Authentication
+                        </h5>
+                    </div>
+                    <div class="card-body">
+                        <p th:if="${user.is2faEnabled}">
+                            2FA is currently enabled. You can disable it below.
+                        </p>
+                        <p th:if="${!user.is2faEnabled}">
+                            2FA is currently disabled. Enable it to add an extra layer of security.
+                        </p>
+                        <form th:action="@{/profile/toggle-2fa}" method="post">
+                            <button type="submit" 
+                                    class="btn"
+                                    th:classappend="${user.is2faEnabled} ? 'btn-warning' : 'btn-success'">
+                                <i class="bi" 
+                                   th:classappend="${user.is2faEnabled} ? 'bi-shield-x' : 'bi-shield-check'"></i>
+                                <span th:text="${user.is2faEnabled} ? 'Disable 2FA' : 'Enable 2FA'">Toggle 2FA</span>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
+

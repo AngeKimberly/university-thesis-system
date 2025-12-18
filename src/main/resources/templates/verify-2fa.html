@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: layout}">
+<head>
+    <meta charset="UTF-8">
+    <title>Verify 2FA - University Thesis Repository</title>
+</head>
+<body>
+    <div th:fragment="content">
+        <div class="row justify-content-center">
+            <div class="col-md-5">
+                <div class="card shadow-sm">
+                    <div class="card-header bg-warning text-dark text-center">
+                        <h4 class="mb-0">
+                            <i class="bi bi-shield-lock"></i> Verify Two-Factor Authentication
+                        </h4>
+                    </div>
+                    <div class="card-body">
+                        <p class="text-muted">
+                            Please enter the 6-digit code sent to your email (check console for exam mode).
+                        </p>
+                        <form th:action="@{/verify-2fa}" method="post">
+                            <div class="mb-3">
+                                <label for="code" class="form-label">2FA Code</label>
+                                <input type="text" 
+                                       class="form-control text-center" 
+                                       id="code" 
+                                       name="code" 
+                                       required 
+                                       maxlength="6"
+                                       pattern="[0-9]{6}"
+                                       placeholder="000000"
+                                       style="font-size: 1.5rem; letter-spacing: 0.5rem;">
+                                <div class="form-text">Enter the 6-digit code</div>
+                            </div>
+                            <div class="d-grid">
+                                <button type="submit" class="btn btn-warning">
+                                    <i class="bi bi-shield-check"></i> Verify
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
+

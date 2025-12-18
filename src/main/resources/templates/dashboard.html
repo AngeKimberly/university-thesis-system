@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: layout}">
+<head>
+    <meta charset="UTF-8">
+    <title>Dashboard - University Thesis Repository</title>
+</head>
+<body>
+    <div th:fragment="content">
+        <h1 class="mb-4">
+            <i class="bi bi-speedometer2"></i> Dashboard
+        </h1>
+
+        <div class="row g-4">
+            <!-- Total Theses Card -->
+            <div class="col-md-3">
+                <div class="card shadow-sm border-primary">
+                    <div class="card-body text-center">
+                        <i class="bi bi-file-earmark-text display-4 text-primary"></i>
+                        <h3 class="mt-3" th:text="${totalTheses}">0</h3>
+                        <p class="text-muted mb-0">Total Theses</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Pending Reviews Card -->
+            <div class="col-md-3">
+                <div class="card shadow-sm border-warning">
+                    <div class="card-body text-center">
+                        <i class="bi bi-clock-history display-4 text-warning"></i>
+                        <h3 class="mt-3" th:text="${pendingReviews}">0</h3>
+                        <p class="text-muted mb-0">Pending Reviews</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Registered Users Card -->
+            <div class="col-md-3">
+                <div class="card shadow-sm border-success">
+                    <div class="card-body text-center">
+                        <i class="bi bi-people display-4 text-success"></i>
+                        <h3 class="mt-3" th:text="${totalUsers}">0</h3>
+                        <p class="text-muted mb-0">Registered Users</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Departments Card -->
+            <div class="col-md-3">
+                <div class="card shadow-sm border-info">
+                    <div class="card-body text-center">
+                        <i class="bi bi-building display-4 text-info"></i>
+                        <h3 class="mt-3" th:text="${totalDepartments}">0</h3>
+                        <p class="text-muted mb-0">Departments</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="mt-4">
+            <a th:href="@{/theses}" class="btn btn-primary">
+                <i class="bi bi-list-ul"></i> View All Theses
+            </a>
+        </div>
+    </div>
+</body>
+</html>
+
