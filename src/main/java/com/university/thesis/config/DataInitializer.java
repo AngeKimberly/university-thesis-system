@@ -44,9 +44,10 @@ public class DataInitializer implements CommandLineRunner {
             log.info("Created roles: ADMIN, STUDENT");
 
             // Create Departments
-            Department dept1 = createOrGetDepartment("Computer Science");
-            Department dept2 = createOrGetDepartment("Electrical Engineering");
-            log.info("Created departments: Computer Science, Electrical Engineering");
+            Department dept1 = createOrGetDepartment("Software Engineering");
+            Department dept2 = createOrGetDepartment("Networking and Security");
+            Department dept2 = createOrGetDepartment("Information Management");
+            log.info("Created departments: Software Engineering, Networking and Security, Information Management");
 
             // Create Admin User
             User adminUser = createOrGetUser(

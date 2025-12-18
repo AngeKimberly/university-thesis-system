@@ -6,6 +6,7 @@
 </head>
 <body>
     <div th:fragment="content">
+        
         <div class="mb-4">
             <a th:href="@{/theses}" class="btn btn-outline-secondary">
                 <i class="bi bi-arrow-left"></i> Back to List
@@ -17,6 +18,7 @@
                 <h3 class="mb-0" th:text="${thesis.title}">Thesis Title</h3>
             </div>
             <div class="card-body">
+                
                 <div class="row mb-3">
                     <div class="col-md-6">
                         <strong>ID:</strong> <span th:text="${thesis.id}">1</span>
@@ -26,31 +28,39 @@
                         <span th:text="${thesis.author != null ? thesis.author.email : 'N/A'}">author@example.com</span>
                     </div>
                 </div>
+                
                 <div class="row mb-3">
                     <div class="col-md-6">
                         <strong>Status:</strong>
-                        <span th:if="${thesis.status == 'DRAFT'}" 
-                              class="badge bg-warning text-dark ms-2">
+                        <span th:if="${thesis.status == 'DRAFT'}" class="badge bg-warning text-dark ms-2">
                             <i class="bi bi-pencil"></i> DRAFT
                         </span>
-                        <span th:if="${thesis.status == 'PENDING'}" 
-                              class="badge bg-info text-dark ms-2">
+                        <span th:if="${thesis.status == 'PENDING'}" class="badge bg-info text-dark ms-2">
                             <i class="bi bi-clock"></i> PENDING
                         </span>
-                        <span th:if="${thesis.status == 'PUBLISHED'}" 
-                              class="badge bg-success ms-2">
+                        <span th:if="${thesis.status == 'PUBLISHED'}" class="badge bg-success ms-2">
                             <i class="bi bi-check-circle"></i> PUBLISHED
                         </span>
                     </div>
                 </div>
+
+                <div class="p-3 bg-light rounded border d-flex justify-content-between align-items-center mb-4">
+                    <div>
+                        <h5 class="mb-1 text-dark"><i class="bi bi-file-earmark-pdf text-danger"></i> Thesis Document</h5>
+                        <small class="text-muted">Full text available for download.</small>
+                    </div>
+                    <button onclick="alert('Simulating Secure Download...\n\n(In a real app, this serves the PDF file)')" class="btn btn-dark">
+                        <i class="bi bi-download"></i> Download PDF
+                    </button>
+                </div>
+
                 <div class="mb-3">
-                    <strong>Abstract:</strong>
-                    <p class="mt-2" th:text="${thesis.abstractText}">Abstract text here...</p>
+                    <h5 class="fw-bold">Abstract:</h5>
+                    <p class="mt-2" th:text="${thesis.abstractText}" style="white-space: pre-wrap;">Abstract text here...</p>
                 </div>
             </div>
         </div>
 
-        <!-- Reviews Section -->
         <div class="card shadow-sm">
             <div class="card-header">
                 <h5 class="mb-0">
@@ -63,6 +73,7 @@
                     <i class="bi bi-inbox display-6"></i>
                     <p class="mt-2">No reviews yet</p>
                 </div>
+                
                 <div th:each="review : ${reviews}" class="border-bottom pb-3 mb-3">
                     <div class="d-flex justify-content-between">
                         <div>
@@ -85,4 +96,3 @@
     </div>
 </body>
 </html>
-

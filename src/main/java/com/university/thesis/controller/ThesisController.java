@@ -120,4 +120,45 @@ public class ThesisController {
         }
         return "redirect:/"; // Stays on home page logic
     }
+
+    // --- 1. DELETE FEATURE (The 'D' in CRUD) ---
+    @PostMapping("/thesis/{id}/delete")
+    public String deleteThesis(@PathVariable Long id, RedirectAttributes redirectAttributes) {
+        try {
+            thesisRepository.deleteById(id);
+            redirectAttributes.addFlashAttribute("successMessage", "Thesis deleted successfully!");
+        } catch (Exception e) {
+            redirectAttributes.addFlashAttribute("errorMessage", "Could not delete thesis.");
+        }
+        return "redirect:/theses";
+    }
+
+    // --- 2. EDIT FORM (The 'U' in CRUD - Step 1) ---
+    @GetMapping("/thesis/{id}/edit")
+    public String showEditForm(@PathVariable Long id, Model model) {
+        Thesis thesis = thesisRepository.findById(id)
+                .orElseThrow(() -> new IllegalArgumentException("Invalid thesis Id:" + id));
+        model.addAttribute("thesis", thesis);
+        return "edit-thesis"; // We will create this HTML file next
+    }
+
+    // --- 3. SAVE UPDATES (The 'U' in CRUD - Step 2) ---
+    @PostMapping("/thesis/{id}/update")
+    public String updateThesis(@PathVariable Long id, 
+                               @RequestParam String title, 
+                               @RequestParam String abstractText,
+                               RedirectAttributes redirectAttributes) {
+        Thesis thesis = thesisRepository.findById(id)
+                .orElseThrow(() -> new IllegalArgumentException("Invalid thesis Id:" + id));
+        
+        // Update the fields
+        thesis.setTitle(title);
+        thesis.setAbstractText(abstractText);
+        
+        // Save using Repository
+        thesisRepository.save(thesis);
+        
+        redirectAttributes.addFlashAttribute("successMessage", "Thesis updated successfully!");
+        return "redirect:/theses";
+    }
 }
